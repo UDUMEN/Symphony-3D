@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symphony 3D | Shape to Model Converter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2><span>Symphony</span> 3D</h2>
+                <p>Draw to Extrude</p>
+            </div>
+
+            <div class="instructions">
+                <p>1. Draw a continuous closed shape on the canvas.<br>
+                    2. Wait a moment for the 3D generation.<br>
+                    3. Drag to rotate your fresh 3D model.<br>
+                    4. Download and print!
+                </p>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>Extrusion Depth</label>
+                    <input type="range" id="depth-slider" min="1" max="100" value="20">
+                </div>
+
+                <div class="control-group">
+                    <label>Model Color</label>
+                    <input type="color" id="color-picker" value="#00ff88">
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-clear" class="btn secondary full-width">Clear Canvas</button>
+                    <!-- Download Options -->
+                    <button id="btn-download" class="btn primary">OBJ</button>
+                    <button id="btn-download-img" class="btn primary" style="background: #3296ff;">PNG</button>
+                    <!-- Data Options -->
+                    <button id="btn-export-json" class="btn secondary">Save JSON</button>
+                    <label for="btn-import-json" class="btn secondary" style="cursor:pointer; text-align:center;">Load
+                        JSON</label>
+                    <input type="file" id="btn-import-json" accept=".json" style="display: none;">
+
+                    <!-- New Image Import Option -->
+                    <label for="btn-import-img" class="btn primary full-width"
+                        style="cursor:pointer; background: #ffaa00; text-align:center;">Import Image to 3D</label>
+                    <input type="file" id="btn-import-img" accept="image/png, image/jpeg, image/jpg"
+                        style="display: none;">
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace: Split Screen -->
+        <main class="workspace">
+            <div class="panel canvas-panel">
+                <div class="panel-header">2D Sketchpad</div>
+                <canvas id="drawing-canvas"></canvas>
+            </div>
+            <div class="panel view-panel">
+                <div class="panel-header">3D Render</div>
+                <div id="three-container"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/OBJExporter.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
